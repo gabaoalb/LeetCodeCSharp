@@ -4,7 +4,7 @@ namespace Solutions.Tests.Problems;
 
 public class LargestRectangleInHistogramTest
 {
-    public LargestRectangleInHistogram Solution { get; } = new();
+    public LargestRectangleInHistogramSolution Solution { get; } = new();
 
     [Fact]
     public void Case1()
@@ -13,7 +13,7 @@ public class LargestRectangleInHistogramTest
         int[] heights = [2, 1, 5, 6, 2, 3];
 
         // Act
-        int result = Solution.LargestRectangleArea(heights);
+        int result = Solution.LargestRectangleExpands(heights);
 
         // Assert
         Assert.Equal(10, result);
@@ -26,7 +26,7 @@ public class LargestRectangleInHistogramTest
         int[] heights = [2, 4];
 
         // Act
-        int result = Solution.LargestRectangleArea(heights);
+        int result = Solution.LargestRectangleExpands(heights);
 
         // Assert
         Assert.Equal(4, result);
