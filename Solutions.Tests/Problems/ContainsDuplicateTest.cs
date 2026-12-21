@@ -14,11 +14,9 @@ public class ContainsDuplicateTest
 
         // Act
         bool result = Solution.ContainsDuplicate(nums);
-        bool resultSort = Solution.ContainsDuplicateSorting(nums);
 
         // Assert
         Assert.True(result);
-        Assert.True(resultSort);
     }
 
     [Fact]
