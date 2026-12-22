@@ -49,9 +49,9 @@ public class GroupAnagramsSolution
     /// Groups anagrams by serializing each string's lowercase letter counts as a
     /// dictionary key.
     /// <para>
-    /// Expected time is O(n * (k + 26)) and auxiliary space is O(n * 26),
-    /// assuming fixed-size integer counts. Here, n is the number of strings and
-    /// k is the maximum string length.
+    /// Expected time is O(n × (k + 1)). Auxiliary space is O(n) for the keys and
+    /// grouping structures, assuming a fixed alphabet of 26 letters and fixed-size integer counts.
+    /// Here, n is the number of strings and k is the maximum string length.
     /// </para>
     /// </summary>
     public List<List<string>> GroupAnagramsHashMap(string[] strs)
