@@ -2,6 +2,15 @@
 
 public class GroupAnagramsSolution
 {
+    /// <summary>
+    /// Groups anagrams by sorting the characters of each string and using the sorted
+    /// representation as a dictionary key.
+    /// <para>
+    /// Expected time is O(n × k log k). Auxiliary space is O(n × k) for the sorted keys
+    /// and grouping structures. Here, n is the number of strings and k is the maximum
+    /// string length, assuming k is at least 2.
+    /// </para>
+    /// </summary>
     public List<List<string>> GroupAnagrams(string[] strs)
     {
         var hashMap = new Dictionary<string, List<string>>();
@@ -19,6 +28,15 @@ public class GroupAnagramsSolution
         return [.. hashMap.Values];
     }
 
+    /// <summary>
+    /// Groups anagrams with LINQ by sorting each string's characters to produce a
+    /// canonical key and materializing the groups as lists.
+    /// <para>
+    /// Expected time is O(n × k log k). Auxiliary space is O(n × k) for the sorted keys
+    /// and grouping structures. Here, n is the number of strings and k is the maximum
+    /// string length, assuming k is at least 2.
+    /// </para>
+    /// </summary>
     public IList<IList<string>> GroupAnagramsSortLinq(string[] strs)
     {
         var groups = strs.GroupBy(s => new string([.. s.OrderBy(c => c)]))
@@ -27,6 +45,15 @@ public class GroupAnagramsSolution
         return [.. groups.Values];
     }
 
+    /// <summary>
+    /// Groups anagrams by serializing each string's lowercase letter counts as a
+    /// dictionary key.
+    /// <para>
+    /// Expected time is O(n * (k + 26)) and auxiliary space is O(n * 26),
+    /// assuming fixed-size integer counts. Here, n is the number of strings and
+    /// k is the maximum string length.
+    /// </para>
+    /// </summary>
     public List<List<string>> GroupAnagramsHashMap(string[] strs)
     {
         var hashMap = new Dictionary<string, List<string>>();
@@ -37,7 +64,7 @@ public class GroupAnagramsSolution
             foreach (var c in str)
                 count[c - 'a']++;
 
-            var key = string.Join(string.Empty, count);
+            var key = string.Join(",", count);
             if (hashMap.TryGetValue(key, out var strings))
                 strings.Add(str);
             else

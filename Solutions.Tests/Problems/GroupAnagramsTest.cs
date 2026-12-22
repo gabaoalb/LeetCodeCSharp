@@ -17,7 +17,7 @@ public class GroupAnagramsTest
             new() { "ate", "eat", "tea" },
         };
 
-        var result = Solution.GroupAnagramsSortLinq(input);
+        var result = Solution.GroupAnagramsHashMap(input);
 
         Assert.Equal(expected.Count, result.Count);
         foreach (var group in expected)
@@ -30,7 +30,7 @@ public class GroupAnagramsTest
         var input = new[] { "" };
         var expected = new List<List<string>> { new() { "" } };
 
-        var result = Solution.GroupAnagramsSortLinq(input);
+        var result = Solution.GroupAnagramsHashMap(input);
 
         Assert.Equal(expected.Count, result.Count);
         foreach (var group in expected)
@@ -43,7 +43,7 @@ public class GroupAnagramsTest
         var input = new[] { "a" };
         var expected = new List<List<string>> { new() { "a" } };
 
-        var result = Solution.GroupAnagramsSortLinq(input);
+        var result = Solution.GroupAnagramsHashMap(input);
 
         Assert.Equal(expected.Count, result.Count);
         foreach (var group in expected)
