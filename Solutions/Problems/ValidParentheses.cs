@@ -3,7 +3,12 @@ namespace Solutions.Problems;
 public class ValidParenthesesSolution
 {
     /// <summary>
-    /// Brute-force solution to check if parentheses are valid
+    /// Checks whether brackets are balanced by repeatedly removing adjacent matching pairs.
+    /// Returns true when the entire string can be reduced to an empty string.
+    /// <para>
+    /// Worst-case time is O(n²). Auxiliary space is O(n) for intermediate strings.
+    /// Here, n is the number of characters.
+    /// </para>
     /// </summary>
     /// <param name="s">Input string containing parentheses</param>
     /// <returns>True if the parentheses are valid, otherwise false</returns>
@@ -16,7 +21,12 @@ public class ValidParenthesesSolution
     }
 
     /// <summary>
-    /// Stack-based solution to check if parentheses are valid
+    /// Checks whether brackets are balanced by pushing opening brackets onto a stack
+    /// and matching each closing bracket against the most recent unmatched opening bracket.
+    /// <para>
+    /// Time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of characters.
+    /// </para>
     /// </summary>
     /// <param name="s">Input string containing parentheses</param>
     /// <returns>True if the parentheses are valid, otherwise false</returns>

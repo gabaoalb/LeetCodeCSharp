@@ -5,11 +5,11 @@ namespace Solutions.Problems;
 public class EvaluateReversePolishNotationSolution
 {
     /// <summary>
-    /// Copies the tokens into a list and repeatedly replaces the first operator and its
-    /// two preceding operands with the result, restarting the scan after each reduction.
+    /// Evaluates the expression by copying its tokens into a list and repeatedly replacing
+    /// the first operator and its two preceding operands with the result.
     /// <para>
     /// Worst-case time is O(n²) because each reduction can scan and shift O(n) tokens.
-    /// Auxiliary space is O(n) for the list, where n is the number of tokens.
+    /// Auxiliary space is O(n). Here, n is the number of tokens.
     /// </para>
     /// </summary>
     /// <param name="tokens">Array of tokens representing the RPN expression.</param>
@@ -45,16 +45,15 @@ public class EvaluateReversePolishNotationSolution
     }
 
     /// <summary>
-    /// Scans a doubly linked list from left to right. At each operator, stores the result
-    /// in the operator node and relinks it to bypass the two operand nodes in constant time.
+    /// Evaluates the expression by traversing a doubly linked list from left to right.
+    /// Replaces each operator with its result and relinks the list to bypass its two operands.
     /// <para>
-    /// Time is O(n) to build and traverse the list, and auxiliary space is O(n) for the nodes,
-    /// where n is the number of tokens.
+    /// Time is O(n). Auxiliary space is O(n) for the linked list.
+    /// Here, n is the number of tokens.
     /// </para>
     /// </summary>
     /// <param name="tokens">Array of tokens representing the RPN expression.</param>
     /// <returns>The result of evaluating the RPN expression.</returns>
-    /// <exception cref="InvalidOperationException"></exception>
     public int EvalRPNDoublyLinkedList(string[] tokens)
     {
         var current = ListNode<string>.FromArray(tokens);
@@ -93,11 +92,11 @@ public class EvaluateReversePolishNotationSolution
     }
 
     /// <summary>
-    /// Reads tokens backward with a shared index. At each operator, recursively evaluates
-    /// the right operand first and then the left operand before applying the operation.
+    /// Evaluates the expression backward with a shared index, recursively evaluating
+    /// the right operand before the left operand at each operator.
     /// <para>
-    /// Time is O(n), where n is the number of tokens. Auxiliary space is O(h) for the call
-    /// stack, where h is the height of the expression tree measured in nodes and can reach O(n).
+    /// Time is O(n). Auxiliary space is O(h) for the recursion stack.
+    /// Here, n is the number of tokens and h is the expression tree height, which can reach O(n).
     /// </para>
     /// </summary>
     public int EvalRPNRecursive(string[] tokens)
@@ -126,11 +125,11 @@ public class EvaluateReversePolishNotationSolution
     }
 
     /// <summary>
-    /// Scans tokens from left to right, pushing numbers onto a stack. At each operator,
-    /// pops the right operand and then the left operand and pushes the result.
+    /// Evaluates the expression from left to right by pushing numbers onto a stack.
+    /// At each operator, pops the right operand and then the left operand and pushes the result.
     /// <para>
-    /// Time is O(n) because each token is processed once. Auxiliary space is O(n) in the
-    /// worst case for the stack, where n is the number of tokens.
+    /// Time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of tokens.
     /// </para>
     /// </summary>
     /// <param name="tokens">Array of tokens representing the RPN expression.</param>

@@ -3,7 +3,12 @@
 public class DailyTemperaturesSolution
 {
     /// <summary>
-    /// Brute force approach to solve the daily temperatures problem.
+    /// Finds the waiting time for each day by scanning subsequent days until a strictly
+    /// warmer temperature is found.
+    /// <para>
+    /// Worst-case time is O(n²). Auxiliary space is O(1), excluding the output array.
+    /// Here, n is the number of days.
+    /// </para>
     /// </summary>
     /// <param name="temperatures">Array of daily temperatures.</param>
     /// <returns>Array indicating the number of days until a warmer temperature.</returns>
@@ -22,7 +27,12 @@ public class DailyTemperaturesSolution
     }
 
     /// <summary>
-    /// Stack-based approach to solve the daily temperatures problem.
+    /// Finds the next warmer day with a monotonic stack of indices whose temperatures
+    /// are nonincreasing. Resolves pending indices when a warmer temperature is encountered.
+    /// <para>
+    /// Time is O(n) because each index enters and leaves the stack at most once.
+    /// Auxiliary space is O(n). Here, n is the number of days.
+    /// </para>
     /// </summary>
     /// <param name="temperatures">Array of daily temperatures.</param>
     /// <returns>Array indicating the number of days until a warmer temperature.</returns>
@@ -45,7 +55,12 @@ public class DailyTemperaturesSolution
     }
 
     /// <summary>
-    /// Dynamic programming approach to solve the daily temperatures problem.
+    /// Scans days backward and uses previously computed waiting times to skip days
+    /// that cannot be warmer than the current temperature.
+    /// <para>
+    /// Time is O(n) amortized because jumps bypass indices eliminated from the implicit monotonic stack.
+    /// Auxiliary space is O(1), excluding the output array. Here, n is the number of days.
+    /// </para>
     /// </summary>
     /// <param name="temperatures">Array of daily temperatures.</param>
     /// <returns>Array indicating the number of days until a warmer temperature.</returns>

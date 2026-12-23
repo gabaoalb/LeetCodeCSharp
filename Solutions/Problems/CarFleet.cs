@@ -3,7 +3,12 @@ namespace Solutions.Problems;
 public class CarFleetSolution
 {
     /// <summary>
-    /// Stack-based solution to calculate the number of car fleets reaching the target.
+    /// Calculates arrival times and sorts cars from closest to farthest from the target.
+    /// Uses a stack to record fleet arrival times, adding a fleet only when its time exceeds the latest fleet time.
+    /// <para>
+    /// Time is O(n log n). Auxiliary space is O(n) for the sorted cars and stack.
+    /// Here, n is the number of cars.
+    /// </para>
     /// </summary>
     /// <param name="target">The target position that cars are trying to reach.</param>
     /// <param name="position">An array representing the starting positions of the cars.</param>
@@ -31,7 +36,12 @@ public class CarFleetSolution
     }
 
     /// <summary>
-    /// Greedy-based solution to calculate the number of car fleets reaching the target.
+    /// Calculates arrival times and sorts cars from closest to farthest from the target.
+    /// Counts a new fleet whenever a car's arrival time exceeds the maximum fleet arrival time so far.
+    /// <para>
+    /// Time is O(n log n). Auxiliary space is O(n) for the sorted cars.
+    /// Here, n is the number of cars.
+    /// </para>
     /// </summary>
     /// <param name="target">The target position that cars are trying to reach.</param>
     /// <param name="position">An array representing the starting positions of the cars.</param>
