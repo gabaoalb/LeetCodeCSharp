@@ -3,9 +3,12 @@
 public class LongestConsecutiveSequenceSolution
 {
     /// <summary>
-    /// Brute Force approach to find the longest consecutive sequence in an array of integers.
-    /// Time complexity: O(n^2) in the worst case, where n is the number of elements in the input array. This occurs when all elements are unique and form a single consecutive sequence.
-    /// Space complexity: O(n) in the worst case, where n is the number of elements in the input array. This occurs when all elements are unique and stored in the hash set.
+    /// Builds a hash set and explores consecutive successors starting from every input element.
+    /// Repeatedly exploring overlapping sequences can exceed the problem's linear-time requirement.
+    /// <para>
+    /// Worst-case expected time is O(n²). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>The length of the longest consecutive elements sequence.</returns>
@@ -30,9 +33,12 @@ public class LongestConsecutiveSequenceSolution
     }
 
     /// <summary>
-    /// Sorting approach to find the longest consecutive sequence in an array of integers.
-    /// Time complexity: O(n log n) due to the sorting step, where n is the number of elements in the input array. The rest of the algorithm runs in O(n) time.
-    /// Space complexity: O(1) if the sorting is done in-place, or O(n) if a new array is created for sorting. The additional space used for variables is O(1).
+    /// Sorts the input in place, skips duplicate values, and measures runs of consecutive numbers.
+    /// Sorting exceeds the problem's linear-time requirement.
+    /// <para>
+    /// Worst-case time is O(n log n). Auxiliary space is O(log n) for the sorting stack.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>The length of the longest consecutive elements sequence.</returns>
@@ -64,9 +70,12 @@ public class LongestConsecutiveSequenceSolution
     }
 
     /// <summary>
-    /// Hash Set approach to find the longest consecutive sequence in an array of integers.
-    /// Time complexity: O(n) in the average case, where n is the number of elements in the input array. This occurs when all elements are unique and form multiple consecutive sequences.
-    /// Space complexity: O(n) in the worst case, where n is the number of elements in the input array. This occurs when all elements are unique and stored in the hash set.
+    /// Builds a hash set and starts scanning a consecutive run only when its predecessor is absent.
+    /// Each distinct value belongs to exactly one such run.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>The length of the longest consecutive elements sequence.</returns>
@@ -93,9 +102,12 @@ public class LongestConsecutiveSequenceSolution
     }
 
     /// <summary>
-    /// Hash Map approach to find the longest consecutive sequence in an array of integers. This method uses a dictionary to keep track of the lengths of consecutive sequences and updates them as it iterates through the numbers.
-    /// Time complexity: O(n) in the average case, where n is the number of elements in the input array. This occurs when all elements are unique and form multiple consecutive sequences.
-    /// Space complexity: O(n) in the worst case, where n is the number of elements in the input array. This occurs when all elements are unique and stored in the dictionary.
+    /// Processes each distinct value once, merging adjacent consecutive runs using their lengths
+    /// and updating the dictionary entries at the merged run's boundaries.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>The length of the longest consecutive elements sequence.</returns>

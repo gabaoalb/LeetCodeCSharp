@@ -3,7 +3,12 @@
 public class TopKFrequentElementsSolution
 {
     /// <summary>
-    /// Sorting the elements by their frequency and returning the k most frequent elements.
+    /// Counts occurrences and orders distinct values by decreasing frequency using LINQ.
+    /// Takes the first k values from the ordered sequence.
+    /// <para>
+    /// Expected time is O(n + d log d) as a sorting-based upper bound. Auxiliary space is O(d).
+    /// Here, n is the number of elements and d is the number of distinct values.
+    /// </para>
     /// </summary>
     /// <param name="nums">The array of integers.</param>
     /// <param name="k">The number of top frequent elements to return.</param>
@@ -12,7 +17,12 @@ public class TopKFrequentElementsSolution
         [.. nums.CountBy(n => n).OrderByDescending(g => g.Value).Take(k).Select(g => g.Key)];
 
     /// <summary>
-    /// Using a min-heap (priority queue) to keep track of the top k frequent elements.
+    /// Counts occurrences and maintains a min-heap of at most k selected values, removing
+    /// the least frequent candidate whenever the heap exceeds k elements.
+    /// <para>
+    /// Expected time is O(n + d log(k + 1)). Auxiliary space is O(d + k).
+    /// Here, n is the number of elements, d is the number of distinct values, and k is the requested count.
+    /// </para>
     /// </summary>
     /// <param name="nums">The array of integers.</param>
     /// <param name="k">The number of top frequent elements to return.</param>
@@ -37,7 +47,12 @@ public class TopKFrequentElementsSolution
     }
 
     /// <summary>
-    /// Using bucket sort to group elements by their frequency and then returning the k most frequent elements.
+    /// Counts occurrences and groups distinct values into buckets indexed by frequency.
+    /// Traverses the buckets from highest to lowest frequency until k values are selected.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The array of integers.</param>
     /// <param name="k">The number of top frequent elements to return.</param>

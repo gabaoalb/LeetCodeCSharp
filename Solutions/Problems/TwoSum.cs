@@ -3,11 +3,12 @@
 public class TwoSumSolution
 {
     /// <summary>
-    /// Brute Force
+    /// Finds two distinct indices by checking every pair until their sum equals the target.
+    /// <para>
+    /// Worst-case time is O(n²). Auxiliary space is O(1).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
-    /// <param name="nums"></param>
-    /// <param name="target"></param>
-    /// <returns></returns>
     public int[] TwoSumBruteForce(int[] nums, int target)
     {
         for (int x = 0; x < nums.Length; x++)
@@ -19,11 +20,13 @@ public class TwoSumSolution
     }
 
     /// <summary>
-    /// Sorting two pointers
+    /// Sorts values together with their original indices and uses two pointers to find
+    /// a pair whose sum equals the target.
+    /// <para>
+    /// Time is O(n log n). Auxiliary space is O(n) for the sorted value-index pairs.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
-    /// <param name="nums"></param>
-    /// <param name="target"></param>
-    /// <returns></returns>
     public int[] TwoSumSorting(int[] nums, int target)
     {
         var sorted = nums.Select((num, index) => (num, index)).OrderBy(x => x.num).ToArray();
@@ -44,11 +47,13 @@ public class TwoSumSolution
     }
 
     /// <summary>
-    /// HashMap two pass
+    /// Builds a dictionary mapping each value to its last index, then searches for each
+    /// value's complement at a distinct index.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
-    /// <param name="nums"></param>
-    /// <param name="target"></param>
-    /// <returns></returns>
     public int[] TwoSumHashMapTwoPass(int[] nums, int target)
     {
         Dictionary<int, int> hashMap = [];
@@ -68,11 +73,13 @@ public class TwoSumSolution
     }
 
     /// <summary>
-    /// HashMap one pass
+    /// Finds a pair in one pass by looking up each value's complement in a dictionary
+    /// of previously visited values before storing the current index.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
-    /// <param name="nums"></param>
-    /// <param name="target"></param>
-    /// <returns></returns>
     public int[] TwoSum(int[] nums, int target)
     {
         Dictionary<int, int> hashMap = [];

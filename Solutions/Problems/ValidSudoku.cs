@@ -3,12 +3,13 @@
 public class ValidSudokuSolution
 {
     /// <summary>
-    /// Brute force approach: Check each row, column, and 3x3 square for duplicates.
-    /// Time complexity: O(n^2) where n is the size of the board (9 in this case).
-    /// Space complexity: O(n) for the hash sets used to track seen numbers in rows, columns, and squares.
+    /// Validates each row, column, and 3×3 box separately using a reusable pattern of hash sets
+    /// to detect repeated digits while ignoring empty cells.
+    /// <para>
+    /// Time is O(1). Auxiliary space is O(1) for a fixed 9×9 board.
+    /// For a board of side length n, the analogous approach uses O(n²) expected time and O(n) space.
+    /// </para>
     /// </summary>
-    /// <param name="board"></param>
-    /// <returns></returns>
     public bool IsValidSudokuBruteForce(char[][] board)
     {
         for (int row = 0; row < board.Length; row++)
@@ -59,12 +60,13 @@ public class ValidSudokuSolution
     }
 
     /// <summary>
-    /// One-pass solution using hash sets to track seen numbers in rows, columns, and quadrants.
-    /// Time complexity: O(n^2) where n is the size of the board (9 in this case).
-    /// Space complexity: O(n) for the hash sets used to track seen numbers in rows, columns, and quadrants.
+    /// Preinitializes hash sets for every row, column, and box, then checks and records each
+    /// nonempty cell in all three corresponding sets in a single traversal.
+    /// <para>
+    /// Time is O(1). Auxiliary space is O(1) for a fixed 9×9 board.
+    /// For a board of side length n, the analogous approach uses O(n²) expected time and O(n²) space.
+    /// </para>
     /// </summary>
-    /// <param name="board"></param>
-    /// <returns></returns>
     public bool IsValidSudokuOnePassSlow(char[][] board)
     {
         var (rows, columns, quadrants) = (
@@ -100,12 +102,13 @@ public class ValidSudokuSolution
     }
 
     /// <summary>
-    /// One-pass solution using hash sets to track seen numbers in rows, columns, and quadrants.
-    /// Time complexity: O(n^2) where n is the size of the board (9 in this case).
-    /// Space complexity: O(n) for the hash sets used to track seen numbers in rows
+    /// Creates hash sets for rows, columns, and boxes on demand while visiting nonempty cells.
+    /// Rejects any digit already present in its corresponding row, column, or box.
+    /// <para>
+    /// Time is O(1). Auxiliary space is O(1) for a fixed 9×9 board.
+    /// For a board of side length n, the analogous approach uses O(n²) expected time and O(n²) space.
+    /// </para>
     /// </summary>
-    /// <param name="board"></param>
-    /// <returns></returns>
     public bool IsValidSudokuOnePass(char[][] board)
     {
         var (rows, columns, quadrants) = (
@@ -150,12 +153,12 @@ public class ValidSudokuSolution
     }
 
     /// <summary>
-    /// One-pass solution using bitwise operations to track seen numbers in rows, columns, and quadrants.
-    /// Time complexity: O(n^2) where n is the size of the board (9 in this case).
-    /// Space complexity: O(1) since we are using fixed-size integer arrays to track seen numbers in rows, columns, and quadrants.
+    /// Tracks seen digits with one integer bit mask for each row, column, and box.
+    /// Tests the digit's bit before setting it in all three masks.
+    /// <para>
+    /// Time is O(1). Auxiliary space is O(1) for the fixed 9×9 board and 27 integer masks.
+    /// </para>
     /// </summary>
-    /// <param name="board"></param>
-    /// <returns></returns>
     public bool IsValidSudokuBitwise(char[][] board)
     {
         var (rows, columns, quadrants) = (new int[9], new int[9], new int[9]);
@@ -186,5 +189,11 @@ public class ValidSudokuSolution
         return true;
     }
 
+    /// <summary>
+    /// Validates the Sudoku board using the bitwise implementation.
+    /// <para>
+    /// Time is O(1). Auxiliary space is O(1) for the fixed 9×9 board.
+    /// </para>
+    /// </summary>
     public bool IsValidSudoku(char[][] board) => IsValidSudokuBitwise(board);
 }

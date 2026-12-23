@@ -3,8 +3,11 @@
 public class ContainsDuplicateSolution
 {
     /// <summary>
-    /// Compares each pair of elements and returns as soon as a duplicate is found.
-    /// Uses O(n²) time in the worst case and O(1) extra space.
+    /// Compares every pair of elements and returns as soon as a duplicate is found.
+    /// <para>
+    /// Worst-case time is O(n²). Auxiliary space is O(1).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     public bool ContainsDuplicateBruteForce(int[] nums)
     {
@@ -18,7 +21,10 @@ public class ContainsDuplicateSolution
 
     /// <summary>
     /// Sorts the input array in place and checks adjacent elements for duplicates.
-    /// Uses O(n log n) time in the worst case and O(log n) stack space for sorting.
+    /// <para>
+    /// Worst-case time is O(n log n). Auxiliary space is O(log n) for the sorting stack.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     public bool ContainsDuplicateSorting(int[] nums)
     {
@@ -33,7 +39,10 @@ public class ContainsDuplicateSolution
 
     /// <summary>
     /// Tracks seen values in a hash set and returns as soon as a value repeats.
-    /// Uses O(n) expected time and O(n) extra space in the worst case.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     public bool ContainsDuplicateHashSet(int[] nums)
     {
@@ -50,8 +59,12 @@ public class ContainsDuplicateSolution
     }
 
     /// <summary>
-    /// Builds a hash set from the entire array and checks whether it contains fewer elements than the array.
-    /// Uses O(n) expected time and O(n) extra space in the worst case.
+    /// Builds a hash set from the entire array and compares the number of distinct values
+    /// with the input length to detect duplicates.
+    /// <para>
+    /// Expected time is O(n). Auxiliary space is O(n).
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     public bool ContainsDuplicate(int[] nums)
     {

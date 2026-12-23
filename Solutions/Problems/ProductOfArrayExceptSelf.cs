@@ -3,7 +3,12 @@
 public class ProductOfArrayExceptSelfSolution
 {
     /// <summary>
-    /// Brute force approach: O(n^2) time, O(n) space
+    /// Computes each output element by multiplying every other element in a nested loop.
+    /// The quadratic running time exceeds the problem's linear-time requirement.
+    /// <para>
+    /// Time is O(n²). Auxiliary space is O(1), excluding the output array.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>An array where each element is the product of all other elements except itself.</returns>
@@ -27,7 +32,13 @@ public class ProductOfArrayExceptSelfSolution
     }
 
     /// <summary>
-    /// Division approach: O(n) time, O(1) space (excluding output array)
+    /// Counts zeros and uses the total product divided by each element when there are no zeros.
+    /// Handles one zero by computing the product of the remaining elements, and multiple zeros
+    /// by returning zeros for every position. Division is prohibited by the problem statement.
+    /// <para>
+    /// Time is O(n). Auxiliary space is O(1), excluding the output array.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>An array where each element is the product of all other elements except itself.</returns>
@@ -51,7 +62,12 @@ public class ProductOfArrayExceptSelfSolution
     }
 
     /// <summary>
-    /// Left and right products approach: O(n) time, O(n) space
+    /// Precomputes the product of elements to the left and right of each index in two arrays,
+    /// then multiplies the corresponding products to form the result without division.
+    /// <para>
+    /// Time is O(n). Auxiliary space is O(n), excluding the output array.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>An array where each element is the product of all other elements except itself.</returns>
@@ -77,7 +93,12 @@ public class ProductOfArrayExceptSelfSolution
     }
 
     /// <summary>
-    /// Optimal approach: O(n) time, O(1) space (excluding output array)
+    /// Stores prefix products directly in the output array, then traverses the input backward
+    /// while maintaining a running suffix product to complete each output element without division.
+    /// <para>
+    /// Time is O(n). Auxiliary space is O(1), excluding the output array.
+    /// Here, n is the number of elements.
+    /// </para>
     /// </summary>
     /// <param name="nums">The input array of integers.</param>
     /// <returns>An array where each element is the product of all other elements except itself.</returns>
