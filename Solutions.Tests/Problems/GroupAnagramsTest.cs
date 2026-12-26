@@ -9,6 +9,7 @@ public class GroupAnagramsTest
     [Fact]
     public void Case1()
     {
+        // Arrange
         var input = new[] { "eat", "tea", "tan", "ate", "nat", "bat" };
         var expected = new List<List<string>>
         {
@@ -17,36 +18,44 @@ public class GroupAnagramsTest
             new() { "ate", "eat", "tea" },
         };
 
-        var result = Solution.GroupAnagramsHashMap(input);
+        // Act
+        var actual = Solution.GroupAnagramsHashMap(input);
 
-        Assert.Equal(expected.Count, result.Count);
+        // Assert
+        Assert.Equal(expected.Count, actual.Count);
         foreach (var group in expected)
-            Assert.Contains(result, r => r.Count == group.Count && r.All(group.Contains));
+            Assert.Contains(actual, r => r.Count == group.Count && r.All(group.Contains));
     }
 
     [Fact]
     public void Case2()
     {
+        // Arrange
         var input = new[] { "" };
         var expected = new List<List<string>> { new() { "" } };
 
-        var result = Solution.GroupAnagramsHashMap(input);
+        // Act
+        var actual = Solution.GroupAnagramsHashMap(input);
 
-        Assert.Equal(expected.Count, result.Count);
+        // Assert
+        Assert.Equal(expected.Count, actual.Count);
         foreach (var group in expected)
-            Assert.Contains(result, r => r.Count == group.Count && r.All(group.Contains));
+            Assert.Contains(actual, r => r.Count == group.Count && r.All(group.Contains));
     }
 
     [Fact]
     public void Case3()
     {
+        // Arrange
         var input = new[] { "a" };
         var expected = new List<List<string>> { new() { "a" } };
 
-        var result = Solution.GroupAnagramsHashMap(input);
+        // Act
+        var actual = Solution.GroupAnagramsHashMap(input);
 
-        Assert.Equal(expected.Count, result.Count);
+        // Assert
+        Assert.Equal(expected.Count, actual.Count);
         foreach (var group in expected)
-            Assert.Contains(result, r => r.Count == group.Count && r.All(group.Contains));
+            Assert.Contains(actual, r => r.Count == group.Count && r.All(group.Contains));
     }
 }

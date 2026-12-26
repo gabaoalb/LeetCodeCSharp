@@ -14,10 +14,10 @@ public class ValidAnagramTest
         string t = "nagaram";
 
         // Act
-        bool result = Solution.IsAnagramHashMap(s, t);
+        bool condition = Solution.IsAnagramHashMap(s, t);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 
     [Fact]
@@ -28,9 +28,9 @@ public class ValidAnagramTest
         string t = "car";
 
         // Act
-        bool result = Solution.IsAnagramHashMap(s, t);
+        bool condition = Solution.IsAnagramHashMap(s, t);
 
         // Assert
-        Assert.False(result);
+        Assert.False(condition);
     }
 }

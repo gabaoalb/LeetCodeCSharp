@@ -5,11 +5,12 @@ namespace Solutions.Tests.Problems;
 
 public class LinkedListCycleTest
 {
-    private LinkedListCycleSolution Solution { get; set; } = new();
+    public LinkedListCycleSolution Solution { get; } = new();
 
     [Fact]
     public void Case1()
     {
+        // Arrange
         var head = new ListNode<int>(3);
         var node2 = new ListNode<int>(2);
         var node0 = new ListNode<int>(0);
@@ -19,31 +20,39 @@ public class LinkedListCycleTest
         node0.Next = nodeNeg4;
         nodeNeg4.Next = node2; // Creates the cycle
 
-        bool result = Solution.HasCycle(head);
+        // Act
+        bool condition = Solution.HasCycle(head);
 
-        Assert.True(result);
+        // Assert
+        Assert.True(condition);
     }
 
     [Fact]
     public void Case2()
     {
+        // Arrange
         var head = new ListNode<int>(1);
         var node2 = new ListNode<int>(2);
         head.Next = node2;
         node2.Next = head; // Creates the cycle
 
-        bool result = Solution.HasCycle(head);
+        // Act
+        bool condition = Solution.HasCycle(head);
 
-        Assert.True(result);
+        // Assert
+        Assert.True(condition);
     }
 
     [Fact]
     public void Case3()
     {
+        // Arrange
         var head = new ListNode<int>(1);
 
-        bool result = Solution.HasCycle(head);
+        // Act
+        bool condition = Solution.HasCycle(head);
 
-        Assert.False(result);
+        // Assert
+        Assert.False(condition);
     }
 }

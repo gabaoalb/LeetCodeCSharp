@@ -13,12 +13,29 @@ public class CarFleetTest
         int[] positions = [10, 8, 0, 5, 3];
         int[] speed = [2, 4, 1, 1, 3];
         int target = 12;
+        int expected = 3;
 
         // Act
-        int result = Solution.CarFleetGreedy(target, positions, speed);
+        int actual = Solution.CarFleetGreedy(target, positions, speed);
 
         // Assert
-        Assert.Equal(3, result);
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void Case2()
+    {
+        // Arrange
+        int[] positions = [3];
+        int[] speed = [3];
+        int target = 10;
+        int expected = 1;
+
+        // Act
+        int actual = Solution.CarFleetGreedy(target, positions, speed);
+
+        // Assert
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -28,26 +45,12 @@ public class CarFleetTest
         int[] positions = [0, 2, 4];
         int[] speed = [4, 2, 1];
         int target = 100;
+        int expected = 1;
 
         // Act
-        int result = Solution.CarFleetGreedy(target, positions, speed);
+        int actual = Solution.CarFleetGreedy(target, positions, speed);
 
         // Assert
-        Assert.Equal(1, result);
-    }
-
-    [Fact]
-    public void Case4()
-    {
-        // Arrange
-        int[] positions = [6, 8];
-        int[] speed = [3, 2];
-        int target = 10;
-
-        // Act
-        int result = Solution.CarFleetGreedy(target, positions, speed);
-
-        // Assert
-        Assert.Equal(2, result);
+        Assert.Equal(expected, actual);
     }
 }

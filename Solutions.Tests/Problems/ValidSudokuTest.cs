@@ -9,6 +9,7 @@ public class ValidSudokuTest
     [Fact]
     public void Case1()
     {
+        // Arrange
         char[][] board =
         [
             ['5', '3', '.', '.', '7', '.', '.', '.', '.'],
@@ -21,12 +22,18 @@ public class ValidSudokuTest
             ['.', '.', '.', '4', '1', '9', '.', '.', '5'],
             ['.', '.', '.', '.', '8', '.', '.', '7', '9'],
         ];
-        Assert.True(Solution.IsValidSudokuBitwise(board));
+
+        // Act
+        bool condition = Solution.IsValidSudokuBitwise(board);
+
+        // Assert
+        Assert.True(condition);
     }
 
     [Fact]
     public void Case2()
     {
+        // Arrange
         char[][] board =
         [
             ['8', '3', '.', '.', '7', '.', '.', '.', '.'],
@@ -39,6 +46,11 @@ public class ValidSudokuTest
             ['.', '.', '.', '4', '1', '9', '.', '.', '5'],
             ['.', '.', '.', '.', '8', '.', '.', '7', '9'],
         ];
-        Assert.False(Solution.IsValidSudokuBitwise(board));
+
+        // Act
+        bool condition = Solution.IsValidSudokuBitwise(board);
+
+        // Assert
+        Assert.False(condition);
     }
 }

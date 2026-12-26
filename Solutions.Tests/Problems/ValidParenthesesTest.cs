@@ -13,10 +13,10 @@ public class ValidParenthesesTest
         string s = "()";
 
         // Act
-        bool result = Solution.IsValid(s);
+        bool condition = Solution.IsValid(s);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 
     [Fact]
@@ -26,10 +26,10 @@ public class ValidParenthesesTest
         string s = "()[]{}";
 
         // Act
-        bool result = Solution.IsValid(s);
+        bool condition = Solution.IsValid(s);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 
     [Fact]
@@ -39,10 +39,10 @@ public class ValidParenthesesTest
         string s = "(]";
 
         // Act
-        bool result = Solution.IsValid(s);
+        bool condition = Solution.IsValid(s);
 
         // Assert
-        Assert.False(result);
+        Assert.False(condition);
     }
 
     [Fact]
@@ -52,10 +52,10 @@ public class ValidParenthesesTest
         string s = "([])";
 
         // Act
-        bool result = Solution.IsValid(s);
+        bool condition = Solution.IsValid(s);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 
     [Fact]
@@ -65,9 +65,9 @@ public class ValidParenthesesTest
         string s = "([)]";
 
         // Act
-        bool result = Solution.IsValid(s);
+        bool condition = Solution.IsValid(s);
 
         // Assert
-        Assert.False(result);
+        Assert.False(condition);
     }
 }

@@ -14,10 +14,10 @@ public class DailyTemperaturesTest
         int[] expected = [1, 1, 4, 2, 1, 1, 0, 0];
 
         // Act
-        var result = Solution.DailyTemperatures(temperatures);
+        var actual = Solution.DailyTemperatures(temperatures);
 
         // Assert
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -28,10 +28,10 @@ public class DailyTemperaturesTest
         int[] expected = [1, 1, 1, 0];
 
         // Act
-        var result = Solution.DailyTemperatures(temperatures);
+        var actual = Solution.DailyTemperatures(temperatures);
 
         // Assert
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -42,9 +42,9 @@ public class DailyTemperaturesTest
         int[] expected = [1, 1, 0];
 
         // Act
-        var result = Solution.DailyTemperatures(temperatures);
+        var actual = Solution.DailyTemperatures(temperatures);
 
         // Assert
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, actual);
     }
 }

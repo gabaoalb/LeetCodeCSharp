@@ -13,10 +13,10 @@ public class ValidPalindromeTest
         string s = "A man, a plan, a canal: Panama";
 
         // Act
-        bool result = Solution.IsPalindrome(s);
+        bool condition = Solution.IsPalindrome(s);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 
     [Fact]
@@ -26,10 +26,10 @@ public class ValidPalindromeTest
         string s = "race a car";
 
         // Act
-        bool result = Solution.IsPalindrome(s);
+        bool condition = Solution.IsPalindrome(s);
 
         // Assert
-        Assert.False(result);
+        Assert.False(condition);
     }
 
     [Fact]
@@ -39,9 +39,9 @@ public class ValidPalindromeTest
         string s = " ";
 
         // Act
-        bool result = Solution.IsPalindrome(s);
+        bool condition = Solution.IsPalindrome(s);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 }

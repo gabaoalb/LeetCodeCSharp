@@ -11,12 +11,13 @@ public class EvaluateReversePolishNotationTest
     {
         // Arrange
         string[] tokens = ["2", "1", "+", "3", "*"];
+        int expected = 9;
 
         // Act
-        int result = Solution.EvalRPN(tokens);
+        int actual = Solution.EvalRPN(tokens);
 
         // Assert
-        Assert.Equal(9, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -24,12 +25,13 @@ public class EvaluateReversePolishNotationTest
     {
         // Arrange
         string[] tokens = ["4", "13", "5", "/", "+"];
+        int expected = 6;
 
         // Act
-        int result = Solution.EvalRPN(tokens);
+        int actual = Solution.EvalRPN(tokens);
 
         // Assert
-        Assert.Equal(6, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -37,11 +39,12 @@ public class EvaluateReversePolishNotationTest
     {
         // Arrange
         string[] tokens = ["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"];
+        int expected = 22;
 
         // Act
-        int result = Solution.EvalRPN(tokens);
+        int actual = Solution.EvalRPN(tokens);
 
         // Assert
-        Assert.Equal(22, result);
+        Assert.Equal(expected, actual);
     }
 }

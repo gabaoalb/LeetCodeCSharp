@@ -9,22 +9,28 @@ public class ContainerWithMostWaterTest
     [Fact]
     public void Case1()
     {
+        // Arrange
         int[] height = [1, 8, 6, 2, 5, 4, 8, 3, 7];
         int expected = 49;
 
-        int result = Solution.MaxArea(height);
+        // Act
+        int actual = Solution.MaxArea(height);
 
-        Assert.Equal(expected, result);
+        // Assert
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
     public void Case2()
     {
+        // Arrange
         int[] height = [1, 1];
         int expected = 1;
 
-        int result = Solution.MaxArea(height);
+        // Act
+        int actual = Solution.MaxArea(height);
 
-        Assert.Equal(expected, result);
+        // Assert
+        Assert.Equal(expected, actual);
     }
 }

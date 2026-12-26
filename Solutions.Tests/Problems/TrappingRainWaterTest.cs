@@ -14,10 +14,10 @@ public class TrappingRainWaterTest
         int expected = 6;
 
         // Act
-        int result = Solution.TrapDynamicProgramming(height);
+        int actual = Solution.Trap(height);
 
         // Assert
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -28,10 +28,10 @@ public class TrappingRainWaterTest
         int expected = 9;
 
         // Act
-        int result = Solution.TrapDynamicProgramming(height);
+        int actual = Solution.Trap(height);
 
         // Assert
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -42,9 +42,9 @@ public class TrappingRainWaterTest
         int expected = 0;
 
         // Act
-        int result = Solution.Trap(height);
+        int actual = Solution.Trap(height);
 
         // Assert
-        Assert.Equal(expected, result);
+        Assert.Equal(expected, actual);
     }
 }

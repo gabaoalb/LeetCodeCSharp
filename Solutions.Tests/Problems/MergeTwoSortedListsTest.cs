@@ -13,12 +13,12 @@ public class MergeTwoSortedListsTest
         // Arrange
         var l1 = ListNode<int>.FromArray([1, 2, 4]);
         var l2 = ListNode<int>.FromArray([1, 3, 4]);
+        var expected = ListNode<int>.FromArray([1, 1, 2, 3, 4, 4]);
 
         if (l1 == null || l2 == null)
             throw new InvalidOperationException("Input lists cannot be null.");
 
         // Act
-        var expected = ListNode<int>.FromArray([1, 1, 2, 3, 4, 4]);
         var actual = Solution.MergeTwoListsRecursive(l1, l2);
 
         // Assert
@@ -31,9 +31,9 @@ public class MergeTwoSortedListsTest
         // Arrange
         ListNode<int>? l1 = null;
         ListNode<int>? l2 = null;
+        ListNode<int>? expected = null;
 
         // Act
-        ListNode<int>? expected = null;
         var actual = Solution.MergeTwoListsRecursive(l1, l2);
 
         // Assert
@@ -46,9 +46,9 @@ public class MergeTwoSortedListsTest
         // Arrange
         ListNode<int>? l1 = null;
         ListNode<int>? l2 = ListNode<int>.FromArray([0]);
+        var expected = ListNode<int>.FromArray([0]);
 
         // Act
-        var expected = ListNode<int>.FromArray([0]);
         var actual = Solution.MergeTwoListsRecursive(l1, l2);
 
         // Assert
@@ -61,9 +61,9 @@ public class MergeTwoSortedListsTest
         // Arrange
         ListNode<int>? l1 = ListNode<int>.FromArray([1]);
         ListNode<int>? l2 = ListNode<int>.FromArray([]);
+        var expected = ListNode<int>.FromArray([1]);
 
         // Act
-        var expected = ListNode<int>.FromArray([1]);
         var actual = Solution.MergeTwoListsRecursive(l1, l2);
 
         // Assert

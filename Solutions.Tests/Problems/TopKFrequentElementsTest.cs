@@ -12,12 +12,13 @@ public class TopKFrequentElementsTest
         // Arrange
         int[] nums = [1, 1, 1, 2, 2, 3];
         int k = 2;
+        int[] expected = [1, 2];
 
         // Act
-        int[] result = Solution.TopKFrequentBucket(nums, k);
+        int[] actual = Solution.TopKFrequentBucket(nums, k);
 
         // Assert
-        Assert.Equal([1, 2], result.OrderBy(x => x));
+        Assert.Equal(expected.OrderBy(x => x), actual.OrderBy(x => x));
     }
 
     [Fact]
@@ -26,12 +27,13 @@ public class TopKFrequentElementsTest
         // Arrange
         int[] nums = [1];
         int k = 1;
+        int[] expected = [1];
 
         // Act
-        int[] result = Solution.TopKFrequentBucket(nums, k);
+        int[] actual = Solution.TopKFrequentBucket(nums, k);
 
         // Assert
-        Assert.Equal([1], result.OrderBy(x => x));
+        Assert.Equal(expected.OrderBy(x => x), actual.OrderBy(x => x));
     }
 
     [Fact]
@@ -40,11 +42,12 @@ public class TopKFrequentElementsTest
         // Arrange
         int[] nums = [1, 2, 1, 2, 1, 2, 3, 1, 3, 2];
         int k = 2;
+        int[] expected = [1, 2];
 
         // Act
-        int[] result = Solution.TopKFrequentBucket(nums, k);
+        int[] actual = Solution.TopKFrequentBucket(nums, k);
 
         // Assert
-        Assert.Equal([1, 2], result.OrderBy(x => x));
+        Assert.Equal(expected.OrderBy(x => x), actual.OrderBy(x => x));
     }
 }

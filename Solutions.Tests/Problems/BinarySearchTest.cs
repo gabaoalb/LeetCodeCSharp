@@ -12,13 +12,13 @@ public class BinarySearchTest
         // Arrange
         int[] nums = [-1, 0, 3, 5, 9, 12];
         int target = 9;
-        int output = 4;
+        int expected = 4;
 
         // Act
-        var result = Solution.SearchIterative(nums, target);
+        var actual = Solution.SearchIterative(nums, target);
 
         // Assert
-        Assert.Equal(output, result);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -27,12 +27,12 @@ public class BinarySearchTest
         // Arrange
         int[] nums = [-1, 0, 3, 5, 9, 12];
         int target = 2;
-        int output = -1;
+        int expected = -1;
 
         // Act
-        var result = Solution.SearchIterative(nums, target);
+        var actual = Solution.SearchIterative(nums, target);
 
         // Assert
-        Assert.Equal(output, result);
+        Assert.Equal(expected, actual);
     }
 }

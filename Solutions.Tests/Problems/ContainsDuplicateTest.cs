@@ -13,10 +13,10 @@ public class ContainsDuplicateTest
         int[] nums = [1, 2, 3, 1];
 
         // Act
-        bool result = Solution.ContainsDuplicate(nums);
+        bool condition = Solution.ContainsDuplicate(nums);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 
     [Fact]
@@ -26,10 +26,10 @@ public class ContainsDuplicateTest
         int[] nums = [1, 2, 3, 4];
 
         // Act
-        bool result = Solution.ContainsDuplicate(nums);
+        bool condition = Solution.ContainsDuplicate(nums);
 
         // Assert
-        Assert.False(result);
+        Assert.False(condition);
     }
 
     [Fact]
@@ -39,9 +39,9 @@ public class ContainsDuplicateTest
         int[] nums = [1, 1, 1, 3, 3, 4, 3, 2, 4, 2];
 
         // Act
-        bool result = Solution.ContainsDuplicate(nums);
+        bool condition = Solution.ContainsDuplicate(nums);
 
         // Assert
-        Assert.True(result);
+        Assert.True(condition);
     }
 }

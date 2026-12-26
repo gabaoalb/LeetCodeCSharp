@@ -13,13 +13,14 @@ public class InvertBinaryTreeTest
         // Arrange
         int[] tree = [4, 2, 7, 1, 3, 6, 9];
         TreeNode? treeNode = TreeNode.FromArrayIterative(tree);
+        int[] expected = [4, 7, 2, 9, 6, 3, 1];
 
         // Act
-        TreeNode? result = Solution.InvertTree(treeNode);
-        int[] resultArray = TreeNode.ToArray(result);
+        TreeNode? resultTree = Solution.InvertTree(treeNode);
+        int[] actual = TreeNode.ToArray(resultTree);
 
         // Assert
-        Assert.Equal([4, 7, 2, 9, 6, 3, 1], resultArray);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -28,13 +29,14 @@ public class InvertBinaryTreeTest
         // Arrange
         int[] tree = [2, 1, 3];
         TreeNode? treeNode = TreeNode.FromArray(tree);
+        int[] expected = [2, 3, 1];
 
         // Act
-        TreeNode? result = Solution.InvertTree(treeNode);
-        int[] resultArray = TreeNode.ToArray(result);
+        TreeNode? resultTree = Solution.InvertTree(treeNode);
+        int[] actual = TreeNode.ToArray(resultTree);
 
         // Assert
-        Assert.Equal([2, 3, 1], resultArray);
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
@@ -43,12 +45,13 @@ public class InvertBinaryTreeTest
         // Arrange
         int[] tree = [];
         TreeNode? treeNode = TreeNode.FromArray(tree);
+        int[] expected = [];
 
         // Act
-        TreeNode? result = Solution.InvertTree(treeNode);
-        int[] resultArray = TreeNode.ToArray(result);
+        TreeNode? resultTree = Solution.InvertTree(treeNode);
+        int[] actual = TreeNode.ToArray(resultTree);
 
         // Assert
-        Assert.Equal([], resultArray);
+        Assert.Equal(expected, actual);
     }
 }
