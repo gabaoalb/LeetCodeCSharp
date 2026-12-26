@@ -120,6 +120,7 @@ public class LongestConsecutiveSequenceSolution
         {
             if (map.ContainsKey(number))
                 continue;
+
             int leftLength = map.GetValueOrDefault(number - 1, 0);
             int rightLength = map.GetValueOrDefault(number + 1, 0);
             int currentLength = leftLength + rightLength + 1;

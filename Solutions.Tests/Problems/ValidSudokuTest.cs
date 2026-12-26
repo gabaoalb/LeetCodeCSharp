@@ -21,7 +21,7 @@ public class ValidSudokuTest
             ['.', '.', '.', '4', '1', '9', '.', '.', '5'],
             ['.', '.', '.', '.', '8', '.', '.', '7', '9'],
         ];
-        Assert.True(Solution.IsValidSudoku(board));
+        Assert.True(Solution.IsValidSudokuBitwise(board));
     }
 
     [Fact]
@@ -39,6 +39,6 @@ public class ValidSudokuTest
             ['.', '.', '.', '4', '1', '9', '.', '.', '5'],
             ['.', '.', '.', '.', '8', '.', '.', '7', '9'],
         ];
-        Assert.False(Solution.IsValidSudoku(board));
+        Assert.False(Solution.IsValidSudokuBitwise(board));
     }
 }

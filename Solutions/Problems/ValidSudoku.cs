@@ -15,26 +15,26 @@ public class ValidSudokuSolution
         for (int row = 0; row < board.Length; row++)
         {
             HashSet<char> seen = [];
-            for (int i = 0; i < board[row].Length; i++)
+            for (int col = 0; col < board[row].Length; col++)
             {
-                if (board[row][i] == '.')
+                if (board[row][col] == '.')
                     continue;
-                if (seen.Contains(board[row][i]))
+                if (seen.Contains(board[row][col]))
                     return false;
-                seen.Add(board[row][i]);
+                seen.Add(board[row][col]);
             }
         }
 
         for (int col = 0; col < board[0].Length; col++)
         {
             HashSet<char> seen = [];
-            for (int i = 0; i < board.Length; i++)
+            for (int row = 0; row < board.Length; row++)
             {
-                if (board[i][col] == '.')
+                if (board[row][col] == '.')
                     continue;
-                if (seen.Contains(board[i][col]))
+                if (seen.Contains(board[row][col]))
                     return false;
-                seen.Add(board[i][col]);
+                seen.Add(board[row][col]);
             }
         }
 
@@ -45,8 +45,8 @@ public class ValidSudokuSolution
             {
                 for (int j = 0; j < 3; j++)
                 {
-                    int row = (square / 3) * 3 + i;
-                    int col = (square % 3) * 3 + j;
+                    int row = square / 3 * 3 + i;
+                    int col = square % 3 * 3 + j;
                     if (board[row][col] == '.')
                         continue;
                     if (seen.Contains(board[row][col]))
@@ -60,56 +60,14 @@ public class ValidSudokuSolution
     }
 
     /// <summary>
-    /// Preinitializes hash sets for every row, column, and box, then checks and records each
-    /// nonempty cell in all three corresponding sets in a single traversal.
+    /// Validates the board in one traversal using hash sets created on demand
+    /// for each row, column, and 3×3 box. Rejects repeated digits and ignores empty cells.
     /// <para>
     /// Time is O(1). Auxiliary space is O(1) for a fixed 9×9 board.
     /// For a board of side length n, the analogous approach uses O(n²) expected time and O(n²) space.
     /// </para>
     /// </summary>
-    public bool IsValidSudokuOnePassSlow(char[][] board)
-    {
-        var (rows, columns, quadrants) = (
-            Enumerable.Range(0, 9).ToDictionary(i => i, _ => new HashSet<char>()),
-            Enumerable.Range(0, 9).ToDictionary(i => i, _ => new HashSet<char>()),
-            Enumerable
-                .Range(0, 3)
-                .SelectMany(x => Enumerable.Range(0, 3), (x, y) => (x, y))
-                .ToDictionary(chave => chave, _ => new HashSet<char>())
-        );
-
-        for (int x = 0; x < board.Length; x++)
-        {
-            for (int y = 0; y < board[0].Length; y++)
-            {
-                if (board[x][y] == '.')
-                    continue;
-
-                if (
-                    rows[x].Contains(board[x][y])
-                    || columns[y].Contains(board[x][y])
-                    || quadrants[(x / 3, y / 3)].Contains(board[x][y])
-                )
-                    return false;
-
-                rows[x]?.Add(board[x][y]);
-                columns[y]?.Add(board[x][y]);
-                quadrants[(x / 3, y / 3)]?.Add(board[x][y]);
-            }
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Creates hash sets for rows, columns, and boxes on demand while visiting nonempty cells.
-    /// Rejects any digit already present in its corresponding row, column, or box.
-    /// <para>
-    /// Time is O(1). Auxiliary space is O(1) for a fixed 9×9 board.
-    /// For a board of side length n, the analogous approach uses O(n²) expected time and O(n²) space.
-    /// </para>
-    /// </summary>
-    public bool IsValidSudokuOnePass(char[][] board)
+    public bool IsValidSudokuHashSet(char[][] board)
     {
         var (rows, columns, quadrants) = (
             new Dictionary<int, HashSet<char>>(),
@@ -117,35 +75,30 @@ public class ValidSudokuSolution
             new Dictionary<(int, int), HashSet<char>>()
         );
 
-        for (int x = 0; x < board.Length; x++)
+        for (int row = 0; row < board.Length; row++)
         {
-            for (int y = 0; y < board[0].Length; y++)
+            for (int col = 0; col < board[row].Length; col++)
             {
-                if (board[x][y] == '.')
+                if (board[row][col] == '.')
                     continue;
 
-                var quadrantKey = (x / 3, y / 3);
+                if (!rows.ContainsKey(row))
+                    rows[row] = [];
+                if (!columns.ContainsKey(col))
+                    columns[col] = [];
+                if (!quadrants.ContainsKey((row / 3, col / 3)))
+                    quadrants[(row / 3, col / 3)] = [];
 
                 if (
-                    (rows.ContainsKey(x) && rows[x].Contains(board[x][y]))
-                    || (columns.ContainsKey(y) && columns[y].Contains(board[x][y]))
-                    || (
-                        quadrants.ContainsKey(quadrantKey)
-                        && quadrants[quadrantKey].Contains(board[x][y])
-                    )
+                    rows[row].Contains(board[row][col])
+                    || columns[col].Contains(board[row][col])
+                    || quadrants[(row / 3, col / 3)].Contains(board[row][col])
                 )
                     return false;
 
-                if (!rows.ContainsKey(x))
-                    rows[x] = [];
-                if (!columns.ContainsKey(y))
-                    columns[y] = [];
-                if (!quadrants.ContainsKey(quadrantKey))
-                    quadrants[quadrantKey] = [];
-
-                rows[x]?.Add(board[x][y]);
-                columns[y]?.Add(board[x][y]);
-                quadrants[quadrantKey]?.Add(board[x][y]);
+                rows[row].Add(board[row][col]);
+                columns[col].Add(board[row][col]);
+                quadrants[(row / 3, col / 3)].Add(board[row][col]);
             }
         }
 
@@ -188,12 +141,4 @@ public class ValidSudokuSolution
 
         return true;
     }
-
-    /// <summary>
-    /// Validates the Sudoku board using the bitwise implementation.
-    /// <para>
-    /// Time is O(1). Auxiliary space is O(1) for the fixed 9×9 board.
-    /// </para>
-    /// </summary>
-    public bool IsValidSudoku(char[][] board) => IsValidSudokuBitwise(board);
 }

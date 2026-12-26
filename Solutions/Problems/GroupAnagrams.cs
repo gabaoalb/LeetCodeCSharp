@@ -11,7 +11,7 @@ public class GroupAnagramsSolution
     /// string length, assuming k is at least 2.
     /// </para>
     /// </summary>
-    public List<List<string>> GroupAnagrams(string[] strs)
+    public List<List<string>> GroupAnagramsSorting(string[] strs)
     {
         var hashMap = new Dictionary<string, List<string>>();
 
@@ -37,13 +37,12 @@ public class GroupAnagramsSolution
     /// string length, assuming k is at least 2.
     /// </para>
     /// </summary>
-    public IList<IList<string>> GroupAnagramsSortLinq(string[] strs)
-    {
-        var groups = strs.GroupBy(s => new string([.. s.OrderBy(c => c)]))
-            .ToDictionary(g => g.Key, g => g.ToList());
-
-        return [.. groups.Values];
-    }
+    public IList<IList<string>> GroupAnagramsSortLinq(string[] strs) =>
+        [
+            .. strs.GroupBy(s => new string([.. s.OrderBy(c => c)]))
+                .ToDictionary(g => g.Key, g => g.ToList())
+                .Values,
+        ];
 
     /// <summary>
     /// Groups anagrams by serializing each string's lowercase letter counts as a

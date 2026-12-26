@@ -80,7 +80,7 @@ public class TwoSumSolution
     /// Here, n is the number of elements.
     /// </para>
     /// </summary>
-    public int[] TwoSum(int[] nums, int target)
+    public int[] TwoSumHashMapOnePass(int[] nums, int target)
     {
         Dictionary<int, int> hashMap = [];
 

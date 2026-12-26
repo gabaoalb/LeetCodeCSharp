@@ -13,7 +13,7 @@ public class TopKFrequentElementsSolution
     /// <param name="nums">The array of integers.</param>
     /// <param name="k">The number of top frequent elements to return.</param>
     /// <returns>An array of the k most frequent elements.</returns>
-    public int[] TopKFrequent(int[] nums, int k) =>
+    public int[] TopKFrequentSorting(int[] nums, int k) =>
         [.. nums.CountBy(n => n).OrderByDescending(g => g.Value).Take(k).Select(g => g.Key)];
 
     /// <summary>
@@ -27,7 +27,7 @@ public class TopKFrequentElementsSolution
     /// <param name="nums">The array of integers.</param>
     /// <param name="k">The number of top frequent elements to return.</param>
     /// <returns>An array of the k most frequent elements.</returns>
-    public int[] TopKFrequentHeap(int[] nums, int k)
+    public int[] TopKFrequentMinHeap(int[] nums, int k)
     {
         var freq = nums.CountBy(n => n).ToDictionary(g => g.Key, g => g.Value);
 

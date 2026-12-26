@@ -44,4 +44,28 @@ public class ValidAnagramSolution
 
         return !hashMap.Values.Any(v => v != 0);
     }
+
+    /// <summary>
+    /// Checks whether two strings are anagrams by balancing their character counts
+    /// in a fixed-size array indexed by lowercase English letters.
+    /// <para>
+    /// Time is O(n). Auxiliary space is O(1) for the 26 counters.
+    /// Here, n is the common string length.
+    /// </para>
+    /// </summary>
+    public bool IsAnagramHashTable(string s, string t)
+    {
+        if (s.Length != t.Length)
+            return false;
+
+        var hashTable = new int[26];
+
+        for (int i = 0; i < s.Length; i++)
+        {
+            hashTable[s[i] - 'a']++;
+            hashTable[t[i] - 'a']--;
+        }
+
+        return hashTable.All(count => count == 0);
+    }
 }

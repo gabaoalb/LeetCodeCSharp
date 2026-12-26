@@ -48,6 +48,7 @@ public class ProductOfArrayExceptSelfSolution
 
         if (zeros > 1)
             return new int[nums.Length];
+
         if (zeros == 1)
             return
             [

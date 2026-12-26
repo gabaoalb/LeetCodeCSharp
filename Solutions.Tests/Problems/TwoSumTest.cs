@@ -14,7 +14,7 @@ public class TwoSumTest
         int target = 9;
 
         // Act
-        int[] result = Solution.TwoSumSorting(nums, target);
+        int[] result = Solution.TwoSumHashMapOnePass(nums, target);
 
         // Assert
         Assert.Equal([0, 1], result);
@@ -28,7 +28,7 @@ public class TwoSumTest
         int target = 6;
 
         // Act
-        int[] result = Solution.TwoSumSorting(nums, target);
+        int[] result = Solution.TwoSumHashMapOnePass(nums, target);
 
         // Assert
         Assert.Equal([1, 2], result);
@@ -42,7 +42,7 @@ public class TwoSumTest
         int target = 6;
 
         // Act
-        int[] result = Solution.TwoSumSorting(nums, target);
+        int[] result = Solution.TwoSumHashMapOnePass(nums, target);
 
         // Assert
         Assert.Equal([0, 1], result);
